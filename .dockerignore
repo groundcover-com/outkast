@@ -1,0 +1,41 @@
+# Git
+.git
+.gitignore
+
+# Node modules
+node_modules
+frontend/node_modules
+**/node_modules
+
+# Build artifacts
+frontend/dist
+backend/tmp
+backend/*.db
+*.db
+
+# Logs
+logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Documentation
+*.md
+!README.md
+
+# Scripts (already copied explicitly)
+start.sh
+start-all.sh
+start-production.sh
+
+# Test files
+**/*_test.go
+

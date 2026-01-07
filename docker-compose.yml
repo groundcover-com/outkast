@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  outkast:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: outkast
+    ports:
+      - "9090:9090"
+    volumes:
+      # Mount database directory for persistence
+      - ./data:/app/data
+    environment:
+      - DATABASE_PATH=/app/data/outkast.db
+      - PORT=9090
+      - LOG_LEVEL=info
+      - SCRAPER_INTERVAL=300
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9090/api/health"]
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  data:
+    driver: local
+
